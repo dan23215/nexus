@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Criar Conta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <!-- NAVBAR MINIMAL -->
+  <nav class="navbar navbar-auth">
+    <a href="index.html" class="logo">NEXUS</a>
+    <a href="login.html" class="btn-ghost">Já tenho conta</a>
+  </nav>
+
+  <main class="auth-main">
+    <div class="auth-container">
+
+      <!-- PAINEL ESQUERDO -->
+      <div class="auth-panel auth-panel-left">
+        <div class="auth-panel-content">
+          <div class="auth-badge">🔐 100% seguro · LGPD</div>
+          <h1 class="auth-headline">Junte-se ao<br><em>Nexus</em></h1>
+          <p class="auth-sub">A rede social que respeita sua privacidade e protege seus dados por padrão.</p>
+          <ul class="auth-features">
+            <li>✦ Seus dados nunca são vendidos</li>
+            <li>✦ Criptografia de ponta a ponta</li>
+            <li>✦ Exclua sua conta a qualquer momento</li>
+            <li>✦ Em conformidade com a LGPD</li>
+          </ul>
+        </div>
+        <div class="auth-bg-shape"></div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="auth-panel auth-panel-right">
+        <div class="form-wrapper">
+          <h2 class="form-title">Criar conta</h2>
+          <p class="form-subtitle">Preencha os dados abaixo para começar</p>
+
+          <form id="cadastroForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome completo <span class="required">*</span></label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" required autocomplete="name">
+                <span class="field-error" id="nomeError"></span>
+              </div>
+              <div class="form-group">
+                <label for="username">Nome de usuário <span class="required">*</span></label>
+                <input type="text" id="username" name="username" placeholder="@seuuser" required>
+                <span class="field-error" id="usernameError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+              <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefone">Telefone <span class="optional">(opcional)</span></label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel">
+              <span class="field-hint">Usado apenas para recuperação de conta</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senha">Senha <span class="required">*</span></label>
+                <div class="input-password">
+                  <input type="password" id="senha" name="senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+                  <button type="button" class="toggle-password" onclick="togglePass('senha', this)">👁</button>
+                </div>
+                <span class="field-error" id="senhaError"></span>
+                <div class="password-strength" id="strengthBar">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+              </div>
+              <div class="form-group">
+                <label for="confirmarSenha">Confirmar senha <span class="required">*</span></label>
+                <div class="input-password">
+                  <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Repita a senha" required autocomplete="new-password">
+                  <button type="button" class="toggle-password" onclick="togglePass('confirmarSenha', this)">👁</button>
+                </div>
+                <span class="field-error" id="confirmarSenhaError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bio">Bio <span class="optional">(opcional)</span></label>
+              <textarea id="bio" name="bio" placeholder="Conte um pouco sobre você..." rows="3" maxlength="160"></textarea>
+              <span class="field-hint char-counter" id="bioCounter">0/160</span>
+            </div>
+
+            <!-- DADOS COLETADOS -->
+            <div class="data-info-box">
+              <h4>📋 Dados que coletamos</h4>
+              <div class="data-table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo de Dado</th>
+                      <th>Obrigatório?</th>
+                      <th>Finalidade</th>
+                      <th>Armazenamento</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Nome</td>
+                      <td><span class="badge-yes">Sim</span></td>
+                      <td>Identificação do usuário</td>
+                      <td>Banco de dados criptografado</td>
+                    </tr>
+                    <tr>
+                      <td>E-mail</td>
+                      <td><span class="badge-yes">Sim</span></td>
+                      <td>Login e comunicação</td>
+                      <td>Banco de dados criptografado</td>
+                    </tr>
+                    <tr>
+                      <td>Telefone</td>
+                      <td><span class="badge-no">Não</span></td>
+                      <td>Recuperação de conta</td>
+                      <td>Banco de dados criptografado</td>
+                    </tr>
+                    <tr>
+                      <td>Foto de perfil</td>
+                      <td><span class="badge-no">Não</span></td>
+                      <td>Personalização do perfil</td>
+                      <td>Servidor de mídia seguro</td>
+                    </tr>
+                    <tr>
+                      <td>Senha</td>
+                      <td><span class="badge-yes">Sim</span></td>
+                      <td>Autenticação</td>
+                      <td>Hash bcrypt (nunca em texto puro)</td>
+                    </tr>
+                    <tr>
+                      <td>Endereço IP</td>
+                      <td><span class="badge-auto">Automático</span></td>
+                      <td>Segurança e prevenção de fraudes</td>
+                      <td>Logs com retenção de 90 dias</td>
+                    </tr>
+                    <tr>
+                      <td>Cookies</td>
+                      <td><span class="badge-auto">Automático</span></td>
+                      <td>Sessão e preferências</td>
+                      <td>Navegador do usuário</td>
+                    </tr>
+                    <tr>
+                      <td>Dados de navegação</td>
+                      <td><span class="badge-auto">Automático</span></td>
+                      <td>Melhoria da plataforma</td>
+                      <td>Anonimizados após 30 dias</td>
+                    </tr>
+                    <tr>
+                      <td>Conteúdo publicado</td>
+                      <td><span class="badge-no">Não</span></td>
+                      <td>Exibição no feed</td>
+                      <td>Banco de dados com backup</td>
+                    </tr>
+                    <tr>
+                      <td>Data de criação</td>
+                      <td><span class="badge-auto">Automático</span></td>
+                      <td>Registro e auditoria</td>
+                      <td>Banco de dados criptografado</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- CONSENTIMENTOS -->
+            <div class="consent-area">
+              <label class="consent-item">
+                <input type="checkbox" id="aceitaMarketing" name="aceitaMarketing">
+                <span class="custom-check"></span>
+                <span class="consent-text">Aceito receber comunicações e novidades do Nexus por e-mail <span class="optional">(opcional)</span></span>
+              </label>
+
+              <label class="consent-item required-consent">
+                <input type="checkbox" id="aceitaPolitica" name="aceitaPolitica" required>
+                <span class="custom-check"></span>
+                <span class="consent-text">
+                  Li e aceito a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> e os Termos de Uso do Nexus <span class="required">*</span>
+                </span>
+              </label>
+              <span class="field-error" id="politicaError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span>Criar minha conta</span>
+              <span class="btn-arrow">→</span>
+            </button>
+
+            <p class="form-login-link">Já tem conta? <a href="login.html">Entrar agora</a></p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">NEXUS</span>
+      <div class="footer-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Ajuda</a>
+      </div>
+      <p class="footer-copy">© 2025 Nexus. Em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Bio counter
+    const bio = document.getElementById('bio');
+    const bioCounter = document.getElementById('bioCounter');
+    bio.addEventListener('input', () => {
+      bioCounter.textContent = `${bio.value.length}/160`;
+    });
+
+    // Password strength
+    const senhaInput = document.getElementById('senha');
+    senhaInput.addEventListener('input', () => {
+      const val = senhaInput.value;
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      let strength = 0;
+      if (val.length >= 8) strength++;
+      if (/[A-Z]/.test(val)) strength++;
+      if (/[0-9]/.test(val)) strength++;
+      if (/[^A-Za-z0-9]/.test(val)) strength++;
+      const levels = ['', 'Fraca', 'Regular', 'Boa', 'Forte'];
+      const colors = ['', '#e74c3c', '#f39c12', '#2ecc71', '#00b894'];
+      fill.style.width = `${strength * 25}%`;
+      fill.style.background = colors[strength];
+      label.textContent = levels[strength] ? `Senha ${levels[strength]}` : '';
+      label.style.color = colors[strength];
+    });
+
+    // Form validation
+    document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Clear errors
+      document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+
+      const nome = document.getElementById('nome').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value;
+      const confirmarSenha = document.getElementById('confirmarSenha').value;
+      const aceitaPolitica = document.getElementById('aceitaPolitica').checked;
+
+      if (!nome) {
+        document.getElementById('nomeError').textContent = 'Nome é obrigatório.';
+        valid = false;
+      }
+      if (!username) {
+        document.getElementById('usernameError').textContent = 'Nome de usuário é obrigatório.';
+        valid = false;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('emailError').textContent = 'Informe um e-mail válido.';
+        valid = false;
+      }
+      if (senha.length < 8) {
+        document.getElementById('senhaError').textContent = 'A senha deve ter pelo menos 8 caracteres.';
+        valid = false;
+      }
+      if (senha !== confirmarSenha) {
+        document.getElementById('confirmarSenhaError').textContent = 'As senhas não coincidem.';
+        valid = false;
+      }
+      if (!aceitaPolitica) {
+        document.getElementById('politicaError').textContent = 'Você precisa aceitar a Política de Privacidade para continuar.';
+        const el = document.getElementById('aceitaPolitica');
+        el.closest('.consent-item').classList.add('shake');
+        setTimeout(() => el.closest('.consent-item').classList.remove('shake'), 600);
+        valid = false;
+      }
+
+      if (valid) {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<span>Criando conta...</span>';
+        btn.disabled = true;
+        setTimeout(() => {
+          window.location.href = 'perfil.html';
+        }, 1500);
+      }
+    });
+  </script>
+</body>
+</html>

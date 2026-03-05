@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page login-page">
+
+  <nav class="navbar navbar-auth">
+    <a href="index.html" class="logo">NEXUS</a>
+    <a href="cadastro.html" class="btn-primary">Criar conta</a>
+  </nav>
+
+  <main class="auth-main login-main">
+    <div class="login-container">
+
+      <!-- PAINEL VISUAL -->
+      <div class="login-visual">
+        <div class="login-visual-inner">
+          <div class="floating-card fc1">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=ana" alt="">
+            <div>
+              <strong>Ana Lima</strong>
+              <span>curtiu sua publicação ♥</span>
+            </div>
+          </div>
+          <div class="floating-card fc2">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=carlos" alt="">
+            <div>
+              <strong>Carlos Dev</strong>
+              <span>comentou no seu post 💬</span>
+            </div>
+          </div>
+          <div class="floating-card fc3">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=marina" alt="">
+            <div>
+              <strong>Marina Costa</strong>
+              <span>começou a te seguir ✦</span>
+            </div>
+          </div>
+          <div class="login-headline">
+            <h2>Boas-vindas<br>de volta!</h2>
+            <p>Continue sua jornada na rede que protege você.</p>
+          </div>
+        </div>
+        <div class="login-bg-shape"></div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="login-form-panel">
+        <div class="form-wrapper">
+          <div class="login-icon">🔐</div>
+          <h2 class="form-title">Entrar no Nexus</h2>
+          <p class="form-subtitle">Use seu e-mail e senha para acessar</p>
+
+          <form id="loginForm" novalidate>
+
+            <div class="form-group">
+              <label for="loginEmail">E-mail <span class="required">*</span></label>
+              <input type="email" id="loginEmail" name="email" placeholder="seu@email.com" required autocomplete="email">
+              <span class="field-error" id="loginEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginSenha">
+                Senha <span class="required">*</span>
+                <a href="#" class="forgot-link">Esqueceu?</a>
+              </label>
+              <div class="input-password">
+                <input type="password" id="loginSenha" name="senha" placeholder="Sua senha" required autocomplete="current-password">
+                <button type="button" class="toggle-password" onclick="togglePass('loginSenha', this)">👁</button>
+              </div>
+              <span class="field-error" id="loginSenhaError"></span>
+            </div>
+
+            <label class="consent-item remember-me">
+              <input type="checkbox" id="lembrar" name="lembrar">
+              <span class="custom-check"></span>
+              <span class="consent-text">Lembrar de mim neste dispositivo</span>
+            </label>
+
+            <div class="alert-error" id="loginAlert" style="display:none">
+              ⚠️ E-mail ou senha incorretos. Tente novamente.
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <span>Entrar</span>
+              <span class="btn-arrow">→</span>
+            </button>
+
+            <p class="form-login-link">Não tem conta? <a href="cadastro.html">Cadastre-se grátis</a></p>
+
+          </form>
+
+          <div class="login-lgpd-note">
+            <span>🔒</span>
+            <p>Seus dados de acesso são protegidos com criptografia. Nunca compartilhamos sua senha. <a href="politica-de-privacidade.html">Política de Privacidade</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">NEXUS</span>
+      <div class="footer-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Ajuda</a>
+      </div>
+      <p class="footer-copy">© 2025 Nexus. Em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+      document.getElementById('loginAlert').style.display = 'none';
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+      let valid = true;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('loginEmailError').textContent = 'Informe um e-mail válido.';
+        valid = false;
+      }
+      if (!senha) {
+        document.getElementById('loginSenhaError').textContent = 'Informe sua senha.';
+        valid = false;
+      }
+
+      if (valid) {
+        const btn = e.target.querySelector('.btn-submit');
+        btn.innerHTML = '<span>Entrando...</span>';
+        btn.disabled = true;
+        setTimeout(() => {
+          // Simulate login - demo redirects to feed
+          window.location.href = 'index.html';
+        }, 1200);
+      }
+    });
+  </script>
+</body>
+</html>

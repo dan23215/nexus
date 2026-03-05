@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">NEXUS</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Feed</a>
+      <a href="perfil.html" class="nav-link active">Perfil</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Sair</a>
+    </div>
+  </nav>
+
+  <main class="profile-main">
+
+    <!-- COVER -->
+    <div class="profile-cover">
+      <div class="cover-gradient"></div>
+      <div class="cover-pattern"></div>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-container">
+      <div class="profile-header-card">
+        <div class="profile-avatar-wrap">
+          <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=usuario" alt="Foto de perfil" class="profile-avatar-img" id="profileAvatar">
+          <button class="avatar-edit-btn" onclick="document.getElementById('avatarInput').click()" title="Alterar foto">✏️</button>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="changeAvatar(event)">
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h1 class="profile-name" id="profileName">Ana Lima</h1>
+            <span class="verified-badge" title="Conta verificada">✦</span>
+          </div>
+          <p class="profile-handle">@analima</p>
+          <p class="profile-bio" id="profileBio">Desenvolvedora apaixonada por privacidade digital e código limpo. Defensora da LGPD e dos direitos dos usuários online. 🔐</p>
+          <div class="profile-meta">
+            <span>📅 Membro desde Jan 2025</span>
+            <span>📍 São Paulo, SP</span>
+            <a href="politica-de-privacidade.html" class="profile-meta-link">🔒 LGPD</a>
+          </div>
+        </div>
+
+        <div class="profile-actions-card">
+          <button class="btn-primary" onclick="toggleEdit()">Editar perfil</button>
+          <button class="btn-ghost btn-danger" onclick="showDeleteModal()">Excluir conta</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="profile-stats">
+        <div class="stat-item">
+          <span class="stat-number">47</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1.2k</span>
+          <span class="stat-label">Seguidores</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">384</span>
+          <span class="stat-label">Seguindo</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">3.8k</span>
+          <span class="stat-label">Curtidas</span>
+        </div>
+      </div>
+
+      <!-- EDIT FORM -->
+      <div class="edit-form-card" id="editForm" style="display:none">
+        <h3>Editar Perfil</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="editNome" value="Ana Lima">
+          </div>
+          <div class="form-group">
+            <label>Nome de usuário</label>
+            <input type="text" id="editUsername" value="@analima">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="editBio" rows="3" maxlength="160">Desenvolvedora apaixonada por privacidade digital e código limpo. Defensora da LGPD e dos direitos dos usuários online. 🔐</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-primary" onclick="saveEdit()">Salvar alterações</button>
+          <button class="btn-ghost" onclick="toggleEdit()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- LGPD RIGHTS PANEL -->
+      <div class="lgpd-panel">
+        <div class="lgpd-panel-header">
+          <span class="lgpd-icon">⚖️</span>
+          <h3>Seus direitos sob a LGPD</h3>
+        </div>
+        <div class="lgpd-rights-grid">
+          <div class="lgpd-right-item">
+            <span class="right-icon">📂</span>
+            <div>
+              <strong>Acessar dados</strong>
+              <p>Solicite uma cópia de todos os seus dados</p>
+              <button class="btn-sm" onclick="showToast('Relatório de dados enviado para seu e-mail!')">Solicitar</button>
+            </div>
+          </div>
+          <div class="lgpd-right-item">
+            <span class="right-icon">✏️</span>
+            <div>
+              <strong>Corrigir dados</strong>
+              <p>Atualize informações incorretas</p>
+              <button class="btn-sm" onclick="toggleEdit()">Editar</button>
+            </div>
+          </div>
+          <div class="lgpd-right-item">
+            <span class="right-icon">📤</span>
+            <div>
+              <strong>Exportar dados</strong>
+              <p>Exporte seus dados em formato JSON</p>
+              <button class="btn-sm" onclick="exportData()">Exportar</button>
+            </div>
+          </div>
+          <div class="lgpd-right-item">
+            <span class="right-icon">🚫</span>
+            <div>
+              <strong>Revogar consentimento</strong>
+              <p>Cancele permissões de marketing</p>
+              <button class="btn-sm" onclick="showToast('Consentimento de marketing revogado.')">Revogar</button>
+            </div>
+          </div>
+          <div class="lgpd-right-item">
+            <span class="right-icon">🗑️</span>
+            <div>
+              <strong>Excluir conta</strong>
+              <p>Remova permanentemente seus dados</p>
+              <button class="btn-sm btn-sm-danger" onclick="showDeleteModal()">Excluir</button>
+            </div>
+          </div>
+          <div class="lgpd-right-item">
+            <span class="right-icon">📧</span>
+            <div>
+              <strong>Falar com DPO</strong>
+              <p>Entre em contato com nosso responsável</p>
+              <a href="mailto:privacidade@nexus.com" class="btn-sm">Contato</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="profile-tabs">
+        <button class="tab-btn active" onclick="switchTab('posts', this)">Posts</button>
+        <button class="tab-btn" onclick="switchTab('curtidas', this)">Curtidas</button>
+        <button class="tab-btn" onclick="switchTab('midia', this)">Mídia</button>
+      </div>
+
+      <!-- POSTS DO USUÁRIO -->
+      <div class="profile-posts" id="tab-posts">
+        <div id="userPostsFeed"></div>
+      </div>
+
+      <div class="profile-posts" id="tab-curtidas" style="display:none">
+        <div class="empty-state">
+          <span>♥</span>
+          <p>Posts curtidos aparecerão aqui</p>
+        </div>
+      </div>
+
+      <div class="profile-posts" id="tab-midia" style="display:none">
+        <div class="empty-state">
+          <span>🖼️</span>
+          <p>Suas fotos e vídeos aparecerão aqui</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL EXCLUIR CONTA -->
+  <div class="modal-overlay" id="deleteModal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <h3>Excluir conta permanentemente?</h3>
+      <p>Conforme a LGPD, todos os seus dados pessoais serão removidos de nossos servidores em até <strong>30 dias</strong>. Esta ação é <strong>irreversível</strong>.</p>
+      <p class="modal-note">Dados inclusos na exclusão: perfil, posts, comentários, curtidas, histórico de navegação e dados pessoais.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="hideDeleteModal()">Cancelar</button>
+        <button class="btn-danger-full" onclick="confirmDelete()">Sim, excluir minha conta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">NEXUS</span>
+      <div class="footer-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Ajuda</a>
+      </div>
+      <p class="footer-copy">© 2025 Nexus. Em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const userPosts = [
+      { text: "A LGPD completou anos e ainda vemos empresas negligenciando o direito dos usuários. Privacidade não é favor, é direito! 🔐 #LGPD", likes: 142, comments: 23, time: "2min atrás" },
+      { text: "Dica: use senhas únicas para cada serviço e um gerenciador de senhas confiável. Sua segurança digital começa por você! 🔑", likes: 89, comments: 14, time: "3h atrás" },
+      { text: "Acabei de terminar meu curso de segurança da informação. Gratidão a todos que acompanharam a jornada! 🎓", likes: 211, comments: 37, time: "1 dia atrás" },
+    ];
+
+    document.getElementById('userPostsFeed').innerHTML = userPosts.map(p => `
+      <article class="post-card">
+        <div class="post-header">
+          <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=usuario" alt="Ana Lima" class="post-avatar">
+          <div class="post-meta">
+            <a href="perfil.html" class="post-name">Ana Lima</a>
+            <span class="post-handle">@analima · ${p.time}</span>
+          </div>
+        </div>
+        <p class="post-text">${p.text}</p>
+        <div class="post-actions">
+          <button class="action-btn like-btn">
+            <span class="action-icon">♥</span><span>${p.likes}</span>
+          </button>
+          <button class="action-btn">
+            <span class="action-icon">💬</span><span>${p.comments}</span>
+          </button>
+        </div>
+      </article>
+    `).join('');
+
+    function toggleEdit() {
+      const form = document.getElementById('editForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveEdit() {
+      document.getElementById('profileName').textContent = document.getElementById('editNome').value;
+      document.getElementById('profileBio').textContent = document.getElementById('editBio').value;
+      toggleEdit();
+      showToast('Perfil atualizado com sucesso!');
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['posts','curtidas','midia'].forEach(t => {
+        document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function changeAvatar(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('profileAvatar').src = ev.target.result;
+          showToast('Foto de perfil atualizada!');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function exportData() {
+      const data = {
+        nome: "Ana Lima", handle: "analima",
+        email: "ana@email.com", membro_desde: "2025-01-01",
+        posts: 47, seguidores: 1200, seguindo: 384,
+        exportado_em: new Date().toISOString(),
+        nota: "Exportação de dados conforme LGPD Art. 18"
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'meus-dados-nexus.json'; a.click();
+      showToast('Dados exportados com sucesso!');
+    }
+
+    function showDeleteModal() {
+      document.getElementById('deleteModal').style.display = 'flex';
+    }
+
+    function hideDeleteModal() {
+      document.getElementById('deleteModal').style.display = 'none';
+    }
+
+    function confirmDelete() {
+      hideDeleteModal();
+      showToast('Conta agendada para exclusão. Você receberá um e-mail de confirmação.');
+      setTimeout(() => window.location.href = 'index.html', 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Conecte-se</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">NEXUS</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Feed</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+    </div>
+  </nav>
+
+  <!-- FEED LAYOUT -->
+  <main class="feed-layout">
+
+    <!-- SIDEBAR ESQUERDA -->
+    <aside class="sidebar-left">
+      <div class="sidebar-card">
+        <div class="sidebar-avatar">
+          <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=guest" alt="Avatar">
+        </div>
+        <p class="sidebar-name">Visitante</p>
+        <p class="sidebar-handle">@visitante</p>
+        <a href="cadastro.html" class="btn-primary btn-full">Criar conta grátis</a>
+      </div>
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Trending</h3>
+        <ul class="trending-list">
+          <li><span class="tag">#LGPD</span><span class="tag-count">2.4k posts</span></li>
+          <li><span class="tag">#TechBrasil</span><span class="tag-count">1.8k posts</span></li>
+          <li><span class="tag">#PrivacidadeDigital</span><span class="tag-count">921 posts</span></li>
+          <li><span class="tag">#OpenSource</span><span class="tag-count">654 posts</span></li>
+          <li><span class="tag">#Nexus</span><span class="tag-count">412 posts</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- FEED CENTRAL -->
+    <section class="feed-center">
+
+      <!-- CRIAR POST -->
+      <div class="create-post-card">
+        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=guest" alt="Avatar" class="post-avatar">
+        <div class="create-post-input" onclick="window.location.href='login.html'">
+          <span>No que você está pensando?</span>
+        </div>
+      </div>
+
+      <!-- POSTS -->
+      <div class="feed-posts" id="feedPosts"></div>
+
+    </section>
+
+    <!-- SIDEBAR DIREITA -->
+    <aside class="sidebar-right">
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Quem seguir</h3>
+        <div class="suggest-list" id="suggestList"></div>
+      </div>
+      <div class="sidebar-card lgpd-notice">
+        <span class="shield-icon">🔒</span>
+        <p>Seus dados são protegidos pela <strong>LGPD</strong>. <a href="politica-de-privacidade.html">Saiba mais</a></p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">NEXUS</span>
+      <div class="footer-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Ajuda</a>
+        <a href="#">Sobre</a>
+      </div>
+      <p class="footer-copy">© 2025 Nexus. Todos os direitos reservados. Operamos em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Feed posts mock data
+    const posts = [
+      {
+        id: 1, user: "Ana Lima", handle: "analima", seed: "ana",
+        time: "2min atrás",
+        text: "A LGPD completou anos e ainda vemos empresas negligenciando o direito dos usuários. Privacidade não é favor, é direito! 🔐 #LGPD #PrivacidadeDigital",
+        likes: 142, comments: 23, liked: false
+      },
+      {
+        id: 2, user: "Carlos Dev", handle: "carlosdev", seed: "carlos",
+        time: "18min atrás",
+        text: "Acabei de lançar meu projeto open source de gerenciamento de consentimentos para LGPD. Totalmente gratuito pra startups! Link na bio 🚀 #OpenSource #TechBrasil",
+        likes: 89, comments: 14, liked: false
+      },
+      {
+        id: 3, user: "Marina Costa", handle: "marinac", seed: "marina",
+        time: "45min atrás",
+        text: "Tip do dia: sempre leia a política de privacidade antes de se cadastrar em qualquer plataforma. Você sabe o que está concordando? 👀",
+        likes: 211, comments: 37, liked: false
+      },
+      {
+        id: 4, user: "Rafael Alves", handle: "rafaeltech", seed: "rafael",
+        time: "1h atrás",
+        text: "Palestra incrível sobre proteção de dados pessoais hoje na conferência. O futuro é de plataformas que colocam o usuário no centro! 💡 #Nexus",
+        likes: 67, comments: 9, liked: false
+      },
+      {
+        id: 5, user: "Beatriz Souza", handle: "beatrizs", seed: "beatriz",
+        time: "2h atrás",
+        text: "Lembrete: você tem o direito de solicitar a exclusão dos seus dados de qualquer plataforma a qualquer momento. É seu direito garantido por lei! ⚖️ #LGPD",
+        likes: 334, comments: 51, liked: false
+      }
+    ];
+
+    const suggests = [
+      { name: "Luísa Fernandes", handle: "luisaf", seed: "luisa" },
+      { name: "Thiago Ramos", handle: "thiagor", seed: "thiago" },
+      { name: "Camila Nunes", handle: "camilanunes", seed: "camila" },
+    ];
+
+    function renderFeed() {
+      const container = document.getElementById('feedPosts');
+      container.innerHTML = posts.map(p => `
+        <article class="post-card" data-id="${p.id}">
+          <div class="post-header">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=${p.seed}" alt="${p.user}" class="post-avatar">
+            <div class="post-meta">
+              <a href="perfil.html" class="post-name">${p.user}</a>
+              <span class="post-handle">@${p.handle} · ${p.time}</span>
+            </div>
+            <button class="post-more">⋯</button>
+          </div>
+          <p class="post-text">${p.text}</p>
+          <div class="post-actions">
+            <button class="action-btn like-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(${p.id})">
+              <span class="action-icon">♥</span>
+              <span class="like-count">${p.likes}</span>
+            </button>
+            <button class="action-btn" onclick="window.location.href='login.html'">
+              <span class="action-icon">💬</span>
+              <span>${p.comments}</span>
+            </button>
+            <button class="action-btn" onclick="window.location.href='login.html'">
+              <span class="action-icon">↗</span>
+              <span>Compartilhar</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSuggests() {
+      const container = document.getElementById('suggestList');
+      container.innerHTML = suggests.map(s => `
+        <div class="suggest-item">
+          <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=${s.seed}" alt="${s.name}" class="suggest-avatar">
+          <div class="suggest-info">
+            <span class="suggest-name">${s.name}</span>
+            <span class="suggest-handle">@${s.handle}</span>
+          </div>
+          <button class="btn-follow" onclick="this.textContent='Seguindo'; this.classList.add('following')">Seguir</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleLike(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    renderFeed();
+    renderSuggests();
+  </script>
+</body>
+</html>

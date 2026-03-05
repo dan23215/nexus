@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Política de Privacidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="policy-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">NEXUS</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Feed</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="policy-hero">
+    <div class="policy-hero-inner">
+      <div class="policy-hero-badge">⚖️ Lei Geral de Proteção de Dados · LGPD</div>
+      <h1>Política de<br><em>Privacidade</em></h1>
+      <p>Última atualização: 1º de janeiro de 2025 · Versão 2.0</p>
+    </div>
+    <div class="policy-hero-shape"></div>
+  </div>
+
+  <div class="policy-layout">
+
+    <!-- ÍNDICE LATERAL -->
+    <aside class="policy-toc">
+      <div class="toc-card">
+        <h4>Índice</h4>
+        <nav class="toc-nav">
+          <a href="#introducao" class="toc-link">1. Introdução</a>
+          <a href="#dados-coletados" class="toc-link">2. Dados Coletados</a>
+          <a href="#finalidade" class="toc-link">3. Finalidade do Uso</a>
+          <a href="#compartilhamento" class="toc-link">4. Compartilhamento</a>
+          <a href="#cookies" class="toc-link">5. Uso de Cookies</a>
+          <a href="#seguranca" class="toc-link">6. Segurança</a>
+          <a href="#direitos" class="toc-link">7. Direitos do Usuário</a>
+          <a href="#contato" class="toc-link">8. Contato</a>
+        </nav>
+        <div class="toc-lgpd">
+          <strong>Base Legal</strong>
+          <p>Lei nº 13.709/2018 — LGPD</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <article class="policy-content">
+
+      <!-- 1. INTRODUÇÃO -->
+      <section id="introducao" class="policy-section">
+        <div class="section-number">01</div>
+        <h2>Introdução</h2>
+        <p>
+          O <strong>Nexus</strong> é uma rede social comprometida com a proteção da privacidade e dos dados pessoais de seus usuários. Acreditamos que privacidade é um direito humano fundamental, não um opcional de produto.
+        </p>
+        <p>
+          Esta Política de Privacidade foi elaborada em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD) — Lei nº 13.709, de 14 de agosto de 2018</strong>, que regulamenta o tratamento de dados pessoais no Brasil, e com o <strong>Regulamento Geral de Proteção de Dados (RGPD/GDPR)</strong> da União Europeia.
+        </p>
+        <p>
+          Ao utilizar o Nexus, você concorda com as práticas descritas nesta política. Recomendamos a leitura completa deste documento. Se tiver dúvidas, entre em contato conosco pelo e-mail <a href="mailto:privacidade@nexus.com">privacidade@nexus.com</a>.
+        </p>
+        <div class="policy-highlight">
+          <span class="highlight-icon">🔒</span>
+          <div>
+            <strong>Nosso compromisso</strong>
+            <p>Seus dados nunca são vendidos. Utilizamos tecnologias de criptografia de ponta e seguimos o princípio de <em>privacy by design</em>: a privacidade é integrada desde o início do desenvolvimento de nossos produtos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DADOS COLETADOS -->
+      <section id="dados-coletados" class="policy-section">
+        <div class="section-number">02</div>
+        <h2>Dados Coletados</h2>
+        <p>Coletamos os dados necessários para oferecer, melhorar e proteger nossos serviços. A tabela abaixo detalha cada tipo de dado tratado pelo Nexus:</p>
+
+        <div class="policy-table-wrapper">
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th>Tipo de Dado</th>
+                <th>Obrigatório?</th>
+                <th>Finalidade</th>
+                <th>Forma de Armazenamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nome completo</strong></td>
+                <td><span class="badge-yes">Sim</span></td>
+                <td>Identificação do usuário na plataforma</td>
+                <td>Banco de dados com criptografia AES-256</td>
+              </tr>
+              <tr>
+                <td><strong>E-mail</strong></td>
+                <td><span class="badge-yes">Sim</span></td>
+                <td>Login, comunicações essenciais e recuperação de acesso</td>
+                <td>Banco de dados com criptografia AES-256</td>
+              </tr>
+              <tr>
+                <td><strong>Telefone</strong></td>
+                <td><span class="badge-no">Não</span></td>
+                <td>Verificação opcional e recuperação de conta</td>
+                <td>Banco de dados com criptografia AES-256</td>
+              </tr>
+              <tr>
+                <td><strong>Foto de perfil</strong></td>
+                <td><span class="badge-no">Não</span></td>
+                <td>Personalização e identificação visual do perfil</td>
+                <td>Servidor de mídia seguro com CDN privado</td>
+              </tr>
+              <tr>
+                <td><strong>Senha</strong></td>
+                <td><span class="badge-yes">Sim</span></td>
+                <td>Autenticação e controle de acesso</td>
+                <td>Hash irreversível com bcrypt (custo 12) — jamais armazenada em texto puro</td>
+              </tr>
+              <tr>
+                <td><strong>Endereço IP</strong></td>
+                <td><span class="badge-auto">Automático</span></td>
+                <td>Segurança, prevenção de fraudes e conformidade legal</td>
+                <td>Logs de acesso com retenção de 90 dias, após anonimização</td>
+              </tr>
+              <tr>
+                <td><strong>Cookies</strong></td>
+                <td><span class="badge-auto">Automático</span></td>
+                <td>Manutenção de sessão, preferências e funcionalidade da plataforma</td>
+                <td>Armazenados no navegador do usuário com validade definida</td>
+              </tr>
+              <tr>
+                <td><strong>Dados de navegação</strong></td>
+                <td><span class="badge-auto">Automático</span></td>
+                <td>Análise de uso, melhoria da plataforma e personalização</td>
+                <td>Anonimizados após 30 dias; analisados de forma agregada</td>
+              </tr>
+              <tr>
+                <td><strong>Conteúdo publicado</strong></td>
+                <td><span class="badge-no">Não</span></td>
+                <td>Exibição no feed, interação social e histórico do usuário</td>
+                <td>Banco de dados com backup criptografado</td>
+              </tr>
+              <tr>
+                <td><strong>Data de criação da conta</strong></td>
+                <td><span class="badge-auto">Automático</span></td>
+                <td>Registro, auditoria e elegibilidade a funcionalidades</td>
+                <td>Banco de dados com criptografia AES-256</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="policy-note">
+          <strong>Nota sobre menores:</strong> O Nexus não é direcionado a menores de 13 anos. Usuários entre 13 e 17 anos devem ter autorização de pais ou responsáveis legais para utilizar a plataforma, conforme o Art. 14 da LGPD.
+        </p>
+      </section>
+
+      <!-- 3. FINALIDADE -->
+      <section id="finalidade" class="policy-section">
+        <div class="section-number">03</div>
+        <h2>Finalidade do Uso dos Dados</h2>
+        <p>Utilizamos seus dados pessoais exclusivamente para as finalidades informadas no momento da coleta. Os dados são utilizados para:</p>
+
+        <div class="purpose-grid">
+          <div class="purpose-item">
+            <span class="purpose-icon">👤</span>
+            <h4>Criação e gestão de contas</h4>
+            <p>Criação, personalização e manutenção do seu perfil na plataforma Nexus.</p>
+          </div>
+          <div class="purpose-item">
+            <span class="purpose-icon">🔑</span>
+            <h4>Autenticação e segurança</h4>
+            <p>Verificação de identidade no login e proteção contra acesso não autorizado.</p>
+          </div>
+          <div class="purpose-item">
+            <span class="purpose-icon">🛡️</span>
+            <h4>Segurança da plataforma</h4>
+            <p>Detecção de fraudes, spam, abuso e comportamentos maliciosos.</p>
+          </div>
+          <div class="purpose-item">
+            <span class="purpose-icon">✨</span>
+            <h4>Personalização</h4>
+            <p>Customização do feed e sugestões relevantes de conteúdo e usuários.</p>
+          </div>
+          <div class="purpose-item">
+            <span class="purpose-icon">📊</span>
+            <h4>Melhoria contínua</h4>
+            <p>Análise de uso para aprimorar funcionalidades e a experiência geral.</p>
+          </div>
+          <div class="purpose-item">
+            <span class="purpose-icon">⚖️</span>
+            <h4>Obrigações legais</h4>
+            <p>Cumprimento de obrigações regulatórias, judiciais e fiscais.</p>
+          </div>
+        </div>
+
+        <div class="policy-highlight policy-highlight-warning">
+          <span class="highlight-icon">⚠️</span>
+          <div>
+            <strong>Limitação de finalidade</strong>
+            <p>Seus dados nunca serão utilizados para finalidades diferentes das descritas nesta política sem seu consentimento prévio e expresso. Qualquer alteração de finalidade será comunicada com antecedência.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPARTILHAMENTO -->
+      <section id="compartilhamento" class="policy-section">
+        <div class="section-number">04</div>
+        <h2>Compartilhamento de Dados</h2>
+        <p><strong>Seus dados pessoais não são vendidos, alugados ou comercializados</strong> com terceiros em nenhuma hipótese. O Nexus pode compartilhar dados apenas nas seguintes situações:</p>
+
+        <div class="sharing-list">
+          <div class="sharing-item">
+            <span class="sharing-icon">🖥️</span>
+            <div>
+              <h4>Provedores de infraestrutura</h4>
+              <p>Serviços de hospedagem, armazenamento em nuvem e CDN contratados para operação técnica da plataforma. Todos estão vinculados a contratos de confidencialidade e tratamento adequado de dados.</p>
+            </div>
+          </div>
+          <div class="sharing-item">
+            <span class="sharing-icon">🔐</span>
+            <div>
+              <h4>Sistemas de segurança</h4>
+              <p>Ferramentas antifraude, proteção contra DDoS e monitoramento de segurança que operam dentro dos limites desta política.</p>
+            </div>
+          </div>
+          <div class="sharing-item">
+            <span class="sharing-icon">💳</span>
+            <div>
+              <h4>Processadores de pagamento</h4>
+              <p>Quando aplicável (para planos premium), dados de pagamento são processados por parceiros certificados PCI-DSS. O Nexus nunca armazena dados de cartão de crédito.</p>
+            </div>
+          </div>
+          <div class="sharing-item">
+            <span class="sharing-icon">⚖️</span>
+            <div>
+              <h4>Autoridades competentes</h4>
+              <p>Apenas quando exigido por determinação judicial, ordem administrativa ou obrigação legal prevista em lei, nos limites estritamente necessários.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COOKIES -->
+      <section id="cookies" class="policy-section">
+        <div class="section-number">05</div>
+        <h2>Uso de Cookies</h2>
+        <p>Cookies são pequenos arquivos de texto armazenados no seu navegador que nos ajudam a oferecer uma experiência melhor. Utilizamos os seguintes tipos:</p>
+
+        <div class="cookies-grid">
+          <div class="cookie-item cookie-essential">
+            <h4>🍪 Cookies Essenciais</h4>
+            <p><strong>Sempre ativos</strong></p>
+            <p>Necessários para o funcionamento básico da plataforma, como manter sua sessão ativa após o login e lembrar preferências de idioma.</p>
+          </div>
+          <div class="cookie-item cookie-functional">
+            <h4>⚙️ Cookies Funcionais</h4>
+            <p><strong>Ativados com consentimento</strong></p>
+            <p>Permitem que você seja lembrado ao retornar à plataforma, salvam preferências de layout e personalizam sua experiência.</p>
+          </div>
+          <div class="cookie-item cookie-analytics">
+            <h4>📈 Cookies Analíticos</h4>
+            <p><strong>Ativados com consentimento</strong></p>
+            <p>Utilizados para entender como os usuários interagem com a plataforma e melhorar continuamente nossas funcionalidades.</p>
+          </div>
+        </div>
+
+        <p>Você pode gerenciar ou desabilitar cookies nas configurações do seu navegador. Para cookies analíticos e funcionais, você pode revogar o consentimento a qualquer momento nas configurações da sua conta.</p>
+      </section>
+
+      <!-- 6. SEGURANÇA -->
+      <section id="seguranca" class="policy-section">
+        <div class="section-number">06</div>
+        <h2>Armazenamento e Segurança</h2>
+        <p>A proteção dos seus dados é uma prioridade técnica e organizacional do Nexus. Adotamos múltiplas camadas de segurança:</p>
+
+        <div class="security-grid">
+          <div class="security-item">
+            <span class="security-icon">🔒</span>
+            <h4>Criptografia AES-256</h4>
+            <p>Dados em repouso são criptografados com o padrão AES-256, utilizado por instituições financeiras e governos.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-icon">🌐</span>
+            <h4>TLS/HTTPS</h4>
+            <p>Toda comunicação entre seu dispositivo e nossos servidores é protegida com TLS 1.3.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-icon">🔑</span>
+            <h4>Hash de senhas</h4>
+            <p>Senhas são transformadas em hash irreversível com bcrypt. Nem nossos funcionários podem acessar sua senha.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-icon">🛡️</span>
+            <h4>Controle de acesso</h4>
+            <p>Apenas funcionários autorizados, com necessidade legítima, têm acesso a dados pessoais — com logs de auditoria.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-icon">🔍</span>
+            <h4>Monitoramento contínuo</h4>
+            <p>Sistemas de detecção de intrusão monitoram nossa infraestrutura 24/7 para identificar acessos suspeitos.</p>
+          </div>
+          <div class="security-item">
+            <span class="security-icon">📋</span>
+            <h4>Resposta a incidentes</h4>
+            <p>Em caso de violação de dados, notificaremos você e a ANPD em até 72 horas, conforme exige a LGPD.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DIREITOS -->
+      <section id="direitos" class="policy-section">
+        <div class="section-number">07</div>
+        <h2>Direitos do Usuário</h2>
+        <p>A LGPD garante a você, como titular dos dados, os seguintes direitos, que podem ser exercidos a qualquer momento:</p>
+
+        <div class="rights-list">
+          <div class="right-item">
+            <div class="right-number">I</div>
+            <div class="right-body">
+              <h4>Acesso aos dados</h4>
+              <p>Você tem o direito de solicitar uma cópia completa de todos os dados que o Nexus possui sobre você, com informações sobre origem, finalidade e forma de tratamento.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">II</div>
+            <div class="right-body">
+              <h4>Correção de dados</h4>
+              <p>Você pode corrigir dados incompletos, inexatos ou desatualizados diretamente nas configurações do perfil ou entrando em contato conosco.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">III</div>
+            <div class="right-body">
+              <h4>Exclusão da conta e dados</h4>
+              <p>Você pode solicitar a exclusão completa da sua conta e de todos os dados pessoais tratados com base no consentimento. A exclusão será realizada em até 30 dias.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">IV</div>
+            <div class="right-body">
+              <h4>Portabilidade e exportação</h4>
+              <p>Você pode solicitar a exportação dos seus dados em formato estruturado e legível por máquina (JSON/CSV) para transferência a outro serviço.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">V</div>
+            <div class="right-body">
+              <h4>Revogação de consentimento</h4>
+              <p>Você pode revogar qualquer consentimento dado a qualquer momento, sem que isso afete a legalidade do tratamento realizado anteriormente.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">VI</div>
+            <div class="right-body">
+              <h4>Oposição ao tratamento</h4>
+              <p>Você pode se opor ao tratamento de dados quando este não estiver em conformidade com a LGPD.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-number">VII</div>
+            <div class="right-body">
+              <h4>Informação sobre compartilhamento</h4>
+              <p>Você tem o direito de saber com quais entidades públicas ou privadas o Nexus compartilhou seus dados.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-highlight">
+          <span class="highlight-icon">⏱️</span>
+          <div>
+            <strong>Prazo de resposta</strong>
+            <p>Todas as solicitações relacionadas aos seus direitos serão respondidas em até <strong>15 dias úteis</strong>, conforme previsto na LGPD. Para exercer qualquer direito, entre em contato pelo e-mail <a href="mailto:privacidade@nexus.com">privacidade@nexus.com</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTATO -->
+      <section id="contato" class="policy-section">
+        <div class="section-number">08</div>
+        <h2>Contato do Responsável</h2>
+        <p>O Nexus possui um Encarregado de Proteção de Dados (DPO — Data Protection Officer), responsável por garantir a conformidade com a LGPD e atender às solicitações dos usuários.</p>
+
+        <div class="contact-card">
+          <div class="contact-header">
+            <span class="contact-icon">📧</span>
+            <div>
+              <h4>Encarregado de Dados (DPO)</h4>
+              <p>Dr. Felipe Andrade — Especialista em Proteção de Dados</p>
+            </div>
+          </div>
+          <div class="contact-info-grid">
+            <div class="contact-info-item">
+              <strong>E-mail</strong>
+              <a href="mailto:privacidade@nexus.com">privacidade@nexus.com</a>
+            </div>
+            <div class="contact-info-item">
+              <strong>Prazo de resposta</strong>
+              <span>Até 15 dias úteis</span>
+            </div>
+            <div class="contact-info-item">
+              <strong>Endereço</strong>
+              <span>Av. Paulista, 1000 — São Paulo, SP — CEP 01310-100</span>
+            </div>
+            <div class="contact-info-item">
+              <strong>ANPD</strong>
+              <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">www.gov.br/anpd</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="policy-note">
+          Você também pode registrar uma reclamação diretamente na <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>, órgão responsável pela fiscalização da LGPD no Brasil.
+        </p>
+
+        <div class="policy-version">
+          <p>Política de Privacidade — Nexus · Versão 2.0 · Vigência a partir de 1º de janeiro de 2025</p>
+          <p>Em conformidade com a <strong>Lei nº 13.709/2018 (LGPD)</strong></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">NEXUS</span>
+      <div class="footer-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Ajuda</a>
+        <a href="#">Sobre</a>
+      </div>
+      <p class="footer-copy">© 2025 Nexus. Todos os direitos reservados. Operamos em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Highlight active TOC link on scroll
+    const sections = document.querySelectorAll('.policy-section');
+    const tocLinks = document.querySelectorAll('.toc-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+  </script>
+</body>
+</html>
